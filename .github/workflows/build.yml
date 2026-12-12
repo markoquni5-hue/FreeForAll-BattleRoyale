@@ -1,0 +1,35 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Panda3D
+        run: |
+          python -m pip install --upgrade pip
+          pip install panda3d
+
+      - name: Check project
+        run: python -m py_compile main.py
+
+      - name: Upload project
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-project
+          path: |
+            main.py
+            setup.py
+            requirements.txt
+            README.md
